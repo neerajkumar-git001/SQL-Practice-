@@ -24,3 +24,29 @@ SELECT * , CASE WHEN  SALARY >=80000 THEN 'MAX'
 			WHEN  SALARY >=60000 THEN 'MID'
 			ELSE 'MIN' END AS SALARY_CATEGORY
 FROM EMPLOYEES ;
+
+
+
+
+                 -- CASE WITH WHERE CLAUSE 
+
+DROP TABLE IF EXISTS EMPLOYEE ;
+
+CREATE TABLE IF NOT EXISTS EMPLOYEE 
+(
+   EMP_ID  SERIAL PRIMARY KEY ,
+   NAME VARCHAR(50),
+   SALARY NUMERIC(10,2 ),
+   DEPARTMENT VARCHAR(30),
+   GENDER VARCHAR(20)  
+);
+
+SELECT * FROM EMPLOYEE ;
+
+INSERT INTO EMPLOYEE (NAME, SALARY, DEPARTMENT, GENDER)
+			VALUES('Pranjal', 64000 , 'IT', 'Male'),
+			 	  ('Anshul', 65000, 'Finance' , 'Male'),
+				  ('Isha', 90000, 'Finance', 'Female'),
+				  ('Lalita', 50000, 'IT' , 'Female'),
+				  ('Akash', 70000 , 'IT', 'Male')
+				  
