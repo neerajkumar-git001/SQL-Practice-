@@ -93,4 +93,35 @@ INSERT INTO ORDERS (CUSTOMER_ID, ORDER_DATE , PRIZE )
 	
 	 SELECT * FROM ORDERS
 	 WHERE PRIZE >700
-				
+
+
+
+
+-- = CASE WITH VALUE ONLY // USE VALUE INSTEAD OF CONDITION 
+
+SELECT * FROM ORDERS ;
+
+ALTER TABLE ORDERS 
+ADD COLUMN region VARCHAR(10);
+
+UPDATE orders 
+SET region = CASE 
+			WHEN customer_id = 101 THEN 'North'
+			WHEN customer_id = 102 THEN 'South'
+			WHEN customer_id = 103 THEN 'East'
+			WHEN customer_id = 104 THEN 'North'
+			ELSE 'West '
+			END ;
+
+
+
+-- TOTAL AMMOUNT WITH TAX NORTH = 0.18 , SOUTH = 0.12 , EAST = 0.05 AND WEST = 0
+
+SELECT emp_id, customer_id, order_date, prize, region,  
+	CASE WHEN region = 'North' THEN SUM(prize + (prize * 0.18 ))::NUMERIC(10,2)
+	      WHEN region = 'South' THEN SUM(prize + (prize * 0.12))::NUMERIC(10,2)
+		  WHEN region = 'East' THEN SUM(prize + (prize * 0.05))::NUMERIC(10,2)
+		  ELSE PRIZE END 
+FROM orders 
+GROUP BY emp_id, customer_id, order_date, prize, region 
+ORDER BY emp_id ASC ;
