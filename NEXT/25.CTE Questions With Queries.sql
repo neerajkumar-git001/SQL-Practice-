@@ -102,6 +102,8 @@ SELECT *
 FROM Ranked
 WHERE rn <=2
 
+
+	
 					-- OR 
 
 WITH Ranked AS (
